@@ -19,6 +19,13 @@ jobs:
           submodules: recursive
           fetch-depth: 0
 
+      - name: Fetch third_party submodules
+        run: |
+          git clone --depth 1 https://github.com/itsPLK/ps5-elfldr.git third_party/ps5-elfldr
+          git clone --depth 1 https://github.com/itsPLK/ps5-unified-autoloader.git third_party/ps5-unified-autoloader
+          git clone --depth 1 https://github.com/itsPLK/ps5-webkit-remote-loader.git third_party/ps5-webkit-remote-loader
+          test -f third_party/ps5-webkit-remote-loader/Dockerfile.sdk && echo "remote-loader context ok"
+
       - name: Build installer + host (docker chain)
         run: |
           chmod +x build_release.sh tools/download_deps.sh
