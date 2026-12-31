@@ -1,0 +1,41 @@
+name: Build 10.01 CN
+
+on:
+  push:
+    branches: [main, cn-1001]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Build installer + host (docker chain)
+        run: |
+          chmod +x build_release.sh
+          BUILD_TYPE=stable ./build_release.sh
+
+      - name: Rename CN artifacts
+        run: |
+          mkdir -p dist
+          VERSION=$(grep '#define WKAL_VERSION' include/wkali.h | awk '{print $3}' | tr -d '"' | tr -d '\r')
+          cp webkit-autoloader-installer_v*.elf "dist/webkit-autoloader-installer_v${VERSION}_1001_cn.elf"
+          cp webkit-autoloader-host_v*.py "dist/webkit-autoloader-host_v${VERSION}_1001_cn.py" 2>/dev/null || true
+          ls -la dist/
+
+      - name: Save artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: webkit-autoloader-1001-cn
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30

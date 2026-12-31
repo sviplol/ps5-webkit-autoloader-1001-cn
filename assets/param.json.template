@@ -1,0 +1,14 @@
+{
+    "titleId": "WKAL00001",
+    "applicationCategoryType": 65536,
+    "deeplinkUri": "http://127.0.0.1:18181/app/index.html",
+    "localizedParameters": {
+        "defaultLanguage": "zh-CN",
+        "zh-CN": {
+            "titleName": "WebKit 自动加载器 [[VERSION_PLACEHOLDER]]"
+        },
+        "en-US": {
+            "titleName": "WebKit Autoloader v[[VERSION_PLACEHOLDER]]"
+        }
+    }
+}
