@@ -21,7 +21,7 @@ jobs:
 
       - name: Build installer + host (docker chain)
         run: |
-          chmod +x build_release.sh
+          chmod +x build_release.sh tools/download_deps.sh
           BUILD_TYPE=stable ./build_release.sh
 
       - name: Rename CN artifacts
